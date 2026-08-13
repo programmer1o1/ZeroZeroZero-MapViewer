@@ -74,15 +74,18 @@ export class CGESceneDesc implements SceneDesc {
                 `${pakfilesPathBase}/hl2/hl2_misc`,
                 `${pakfilesPathBase}/tf2/plaza_materials`,
                 `${pakfilesPathBase}/tf2/xmastextures`,
+                `${pakfilesPathBase}/ep2/ep2_pak`,
+                `https://cdn2.gaq9.com/paks/garrysmod/garrysmod`,
+                `https://cdn2.gaq9.com/paks/garrysmod/fallbacks`,
             ];
-            
+
             const optional = [
                 `${pakfilesPathBase}/tf2/tf2_sound_misc`,
                 `${pakfilesPathBase}/tf2/tf2_sound_vo_english`,
                 `${pakfilesPathBase}/hl2/hl2_sound_misc`,
                 `${pakfilesPathBase}/hl2/hl2_sound_vo_english`,
             ];
-            
+
             await loadVPKsWithPriority(filesystem, critical, optional);
             return filesystem;
         });
@@ -92,6 +95,11 @@ export class CGESceneDesc implements SceneDesc {
         // force-load plaza/xmas VPKs even if the filesystem was cached earlier.
         await filesystem.toggleVPKMount(`${pakfilesPathBase}/tf2/plaza_materials`, true);
         await filesystem.toggleVPKMount(`${pakfilesPathBase}/tf2/xmastextures`, true);
+        // force-load ep2 pak even if the filesystem was cached earlier.
+        await filesystem.toggleVPKMount(`${pakfilesPathBase}/ep2/ep2_pak`, true);
+        // force-load garrysmod paks even if the filesystem was cached earlier.
+        await filesystem.toggleVPKMount(`https://cdn2.gaq9.com/paks/garrysmod/garrysmod`, true);
+        await filesystem.toggleVPKMount(`https://cdn2.gaq9.com/paks/garrysmod/fallbacks`, true);
 
         const loadContext = new SourceLoadContext(filesystem);
         const mapPath = this.mapPath ?? `maps/${this.id}/${this.id}.bsp`;

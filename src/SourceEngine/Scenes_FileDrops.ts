@@ -18,12 +18,15 @@ export async function createKitchenSinkSourceFilesytem(dataFetcher: DataFetcher)
         filesystem.createVPKMount(`Portal2/portal2_dlc2/pak01`),
         filesystem.createVPKMount(`Portal/portal_pak`),
         filesystem.createVPKMount(`GarrysMod/garrysmod`),
+        filesystem.createVPKMount(`https://cdn2.gaq9.com/paks/garrysmod/garrysmod`),
+        filesystem.createVPKMount(`https://cdn2.gaq9.com/paks/garrysmod/fallbacks`),
         filesystem.createVPKMount(`HalfLife2Ep1/ep1_pak`),
         filesystem.createVPKMount(`HalfLife2Ep2/ep2_pak`),
         filesystem.createVPKMount(`HalfLife2DM/hl2mp_pak`),
         filesystem.createVPKMount(`HalfLife2/hl2_textures`),
         filesystem.createVPKMount(`HalfLife2/hl2_misc`),
     ]);
+
     return filesystem;
 }
 
